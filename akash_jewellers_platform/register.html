@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Akash Jewellers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen py-10 flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-2xl">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-yellow-600">Akash Jewellers</h1>
+            <p class="text-gray-500 mt-2">Create New Account</p>
+        </div>
+
+        <form>
+            <!-- Personal Details -->
+            <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b pb-2">Personal Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="name">Client Name <span class="text-red-500">*</span></label>
+                    <input class="border rounded w-full py-2 px-3 focus:outline-none focus:ring-2 focus:ring-yellow-500" id="name" type="text" placeholder="Full Name" required pattern="[A-Za-z\s]+">
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="age">Age (18-50) <span class="text-red-500">*</span></label>
+                    <select class="border rounded w-full py-2 px-3 focus:outline-none focus:ring-2 focus:ring-yellow-500" id="age" required>
+                        <option value="">Select Age</option>
+                        <!-- Generating options via JS would be cleaner, but hardcoding for simplicity of this file -->
+                        <script>
+                            for(let i=18; i<=50; i++) document.write(`<option value="${i}">${i}</option>`);
+                        </script>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="email">Email ID <span class="text-red-500">*</span></label>
+                    <input class="border rounded w-full py-2 px-3 focus:outline-none focus:ring-2 focus:ring-yellow-500" id="email" type="email" placeholder="example@gmail.com" required pattern=".+@gmail\.com">
+                    <p class="text-xs text-gray-500 mt-1">Only @gmail.com accepted</p>
+                </div>
+                <div>
+                    <label class="block text-gray-700 text-sm font-bold mb-2" for="mobile">Mobile Number <span class="text-red-500">*</span></label>
+                    <div class="flex">
+                        <span class="inline-flex items-center px-3 border border-r-0 bg-gray-50 text-gray-500 rounded-l">+91</span>
+                        <input class="border rounded-r w-full py-2 px-3 focus:outline-none focus:ring-2 focus:ring-yellow-500" id="mobile" type="tel" placeholder="9876543210" required pattern="[0-9]{10}">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address -->
+            <h3 class="text-lg font-semibold text-gray-700 mt-6 mb-4 border-b pb-2">Address</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <input class="border rounded w-full py-2 px-3" type="text" placeholder="House No">
+                <input class="border rounded w-full py-2 px-3" type="text" placeholder="Building No">
+                <input class="border rounded w-full py-2 px-3" type="text" placeholder="Street / Area">
+                <input class="border rounded w-full py-2 px-3" type="text" placeholder="City">
+                <input class="border rounded w-full py-2 px-3" type="text" placeholder="District">
+                <select class="border rounded w-full py-2 px-3">
+                    <option value="UP">Uttar Pradesh</option>
+                    <option value="MP">Madhya Pradesh</option>
+                    <option value="DL">Delhi</option>
+                    <!-- Add more states -->
+                </select>
+                <input class="border rounded w-full py-2 px-3" type="text" placeholder="Pin Code" pattern="[0-9]{6}">
+            </div>
+
+            <!-- Permissions -->
+            <div class="mb-6">
+                <label class="inline-flex items-center mt-3">
+                    <input type="checkbox" class="form-checkbox h-5 w-5 text-yellow-600" checked>
+                    <span class="ml-2 text-gray-700 text-sm">I consent to receive notifications about personalized ads, market news, and jewellery trends.</span>
+                </label>
+            </div>
+
+            <button class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 px-4 rounded w-full transition" type="button" onclick="alert('Registration functionality simulated. OTP sent to mobile/email.')">
+                Register & Verify OTP
+            </button>
+
+            <div class="mt-4 text-center">
+                <p class="text-sm text-gray-600">Already have an account? <a href="login.html" class="text-yellow-600 font-bold hover:text-yellow-800">Login</a></p>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
